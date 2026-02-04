@@ -110,8 +110,16 @@ const ior_trial = {
     fixation_thickness: 4
 };
 
+// Gray screen ITI between trials (500ms)
+const iti = {
+    type: jsPsychHtmlKeyboardResponse,
+    stimulus: `<div style="${fullScreenCenter}"></div>`,
+    choices: "NO_KEYS",
+    trial_duration: 500
+};
+
 const trial_procedure = {
-    timeline: [ior_trial],
+    timeline: [ior_trial, iti],
     timeline_variables: trial_variables,
     randomize_order: true
 };
